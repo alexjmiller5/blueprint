@@ -1,0 +1,125 @@
+# Blueprint configuration — sample.
+# Copy/edit this file to describe what you want backed up.
+# NOTE: the repo this file lives in will accumulate raw machine state
+# (dotfiles, app databases, preference plists). Keep that repo PRIVATE.
+
+defaults:
+  # Seconds launchd waits between watch-triggered runs of the same module
+  throttle: 30
+  # Auto-commit + push after every --dump. Requires a deploy key
+  # (see README). Off by default — enable once your remote is private.
+  git_push: false
+  # Directory name inside each module where snapshots land
+  backup_dir: "backup"
+  # Profile used by modules with `profile: true` copy items
+  active_profile: "personal"
+  # Reverse-DNS prefix for the generated LaunchAgent labels,
+  # e.g. com.example.blueprint -> com.example.blueprint.zsh
+  label_prefix: "local.blueprint"
+
+modules:
+  # --- CLI ---
+  homebrew:
+    enabled: true
+    watch:
+      - "/opt/homebrew/Cellar"
+    script: "dump.sh"
+    restore_script: "restore.sh"
+
+  zsh:
+    enabled: true
+    watch:
+      - "~/.zshrc"
+      - "~/.zshenv"
+    copy:
+      - { src: "~/.zshrc" }
+      - { src: "~/.zshenv" }
+
+  tmux:
+    enabled: false
+    watch:
+      - "~/.tmux.conf"
+    copy:
+      - { src: "~/.tmux.conf" }
+
+  git:
+    enabled: false
+    watch:
+      - "~/.gitconfig"
+    copy:
+      - { src: "~/.gitconfig" }
+
+  ssh:
+    # Snapshots ~/.ssh/config with all IP addresses redacted
+    enabled: false
+    watch:
+      - "~/.ssh/config"
+    script: "dump.sh"
+
+  # --- Apps (plist-based: app_name auto-resolves the bundle id) ---
+  dock:
+    enabled: true
+    app_name: "Dock"
+
+  raycast:
+    enabled: false
+    throttle: 300
+    watch:
+      - "~/Library/Application Support/com.raycast.macos/raycast.sqlite"
+    script: "dump.sh"
+    restore_script: "restore.sh"
+
+  vscode:
+    enabled: false
+    watch:
+      - "~/Library/Application Support/Code/User/settings.json"
+    script: "dump.sh"
+    restore_script: "restore.sh"
+
+  chrome:
+    enabled: false
+    throttle: 300
+    watch:
+      - "~/Library/Application Support/Google/Chrome"
+    script: "dump.py"
+
+  chrome_pwas:
+    enabled: false
+    watch:
+      - "~/Applications/Chrome Apps.localized"
+    script: "dump.sh"
+
+  manual_apps:
+    enabled: false
+    throttle: 300
+    watch:
+      - "/Applications"
+    script: "dump.sh"
+
+  # --- macOS system ---
+  macos_login_items:
+    enabled: false
+    interval: 3600
+    script: "dump.sh"
+    restore_script: "restore.sh"
+
+  macos_permissions:
+    # Dumps the TCC permission database to CSV; may prompt for sudo
+    enabled: false
+    interval: 86400
+    script: "dump.sh"
+
+  macos_finder:
+    enabled: false
+    app_name: "Finder"
+    script: "dump.sh"
+
+  macos_system_settings:
+    # Restore-only: applies `defaults write` settings
+    enabled: false
+    restore_script: "defaults.sh"
+
+  macos_file_associations:
+    # Restore-only: sets file-type associations via duti
+    enabled: false
+    restore_script: "associations.sh"

@@ -1,0 +1,22 @@
+# --- Machine-state payloads the tool vacuums into module dirs ---
+# These contain raw dotfiles, app databases, preference plists, TCC dumps,
+# agent sessions, etc. They belong only in a PRIVATE fork of this repo.
+backup/
+state/
+workspace/
+profiles/
+modules/openclaw/config/
+modules/openclaw/skills/
+modules/openclaw/docs/
+
+# Databases snapshotted by modules (e.g. Raycast)
+**/*.sqlite
+**/*.sqlite-wal
+**/*.sqlite-shm
+
+# macOS
+.DS_Store
+
+# Python
+.venv
+__pycache__/

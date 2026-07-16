@@ -1,0 +1,19 @@
+# Resolved files (after restore.sh — should never be in blueprint dir)
+*.resolved
+
+# Runtime auth that may leak
+**/auth-profiles.json
+!config/agents/main/agent/auth-profiles.json
+
+# Secrets
+.env
+*.key
+*.pem
+
+# OS/editor
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
